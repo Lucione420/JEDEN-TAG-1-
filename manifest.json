@@ -1,0 +1,10 @@
+{
+  "name": "Salvadanaio 365",
+  "short_name": "Salvadanaio 365",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#1f7a4c",
+  "description": "Sfida di risparmio di 1 euro al giorno per 365 giorni"
+}
