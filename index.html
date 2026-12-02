@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salvadanaio 365 — 1€ al giorno</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1c1d1b;
+      --muted: #63665e;
+      --accent: #1f7a4c;
+      --accent-soft: #e6f4ec;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --border: #e3e0d8;
+      --grid-empty: #ece9e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 14px;
+      background: var(--grid-empty);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .alert {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .alert.behind {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .alert.ok {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bbf7d0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.06s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-warn {
+      background: var(--warn);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+      font-size: 0.84rem;
+      padding: 7px 11px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+      gap: 5px;
+    }
+
+    .day-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--grid-empty);
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      border: 1px solid transparent;
+    }
+
+    .day-cell.saved {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .day-cell.overdue {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fca5a5;
+    }
+
+    .day-cell.today {
+      outline: 2px solid var(--text);
+      outline-offset: 1px;
+    }
+
+    .settings-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    input[type="date"],
+    input[type="number"] {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Salvadanaio 365</h1>
+        <p class="subtitle">1 € al giorno per un anno · Obiettivo 365 €</p>
+      </div>
+      <button class="btn-danger-outline" id="resetBtn" type="button">Azzera dati</button>
+    </header>
+
+    <section class="card">
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-label">Messo da parte</div>
+          <div class="stat-value" id="savedAmount">0 €</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Dovuto ad oggi</div>
+          <div class="stat-value" id="expectedAmount">0 €</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Manca all'obiettivo</div>
+          <div class="stat-value" id="remainingGoal">365 €</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Giorni coperti</div>
+          <div class="stat-value" id="savedDaysCount">0 / 365</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap" aria-label="Avanzamento verso i 365 euro">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="progressPercent">0% completato</span>
+        <span id="daysLeftText">365 giorni alla fine</span>
+      </div>
+
+      <div class="alert behind" id="statusAlert">
+        <span id="statusText">Calcolo in corso...</span>
+        <button class="btn-warn" id="catchUpBtn" type="button" style="display:none;"></button>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="addOneBtn" type="button">+1 € (Oggi)</button>
+        <button class="btn-secondary" id="addCustomBtn" type="button">+ Versamento extra</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">Griglia dei 365 giorni</h2>
+        <div class="legend">
+          <span><i class="dot" style="background: var(--accent);"></i>Versato</span>
+          <span><i class="dot" style="background: var(--danger-soft); border: 1px solid #fca5a5;"></i>Arretrato</span>
+          <span><i class="dot" style="background: var(--grid-empty);"></i>Futuro</span>
+        </div>
+      </div>
+      <div class="days-grid" id="daysGrid"></div>
+      <p class="note">Clicca su un singolo quadratino per spuntarlo o toglierlo manualmente.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Impostazioni sfida</h2>
+      <div class="settings-row">
+        <label>
+          Data di inizio
+          <input type="date" id="startDateInput" />
+        </label>
+        <label>
+          Importo libero totale (€)
+          <input type="number" id="manualAmountInput" min="0" max="100000" step="1" />
+        </label>
+      </div>
+      <p class="note">
+        I dati restano salvati in locale in questo browser. La data di inizio parte preimpostata a 5 giorni fa così puoi recuperare subito i 5 € arretrati.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const TOTAL_DAYS = 365;
+    const DAILY_AMOUNT = 1;
+    const STORAGE_KEY = "salvadanaio_365_v1";
+
+    function toDateInputValue(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function parseLocalDate(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function daysBetween(startDate, endDate) {
+      const msPerDay = 24 * 60 * 60 * 1000;
+      const utcStart = Date.UTC(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+      const utcEnd = Date.UTC(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
+      return Math.floor((utcEnd - utcStart) / msPerDay);
+    }
+
+    function getDefaultStartDate() {
+      const d = new Date();
+      d.setDate(d.getDate() - 5);
+      return toDateInputValue(d);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.totalSaved === "number" && parsed.startDate) {
+            return parsed;
+          }
+        }
+      } catch (_) {}
+      return {
+        startDate: getDefaultStartDate(),
+        totalSaved: 0
+      };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function render() {
+      const today = new Date();
+      const start = parseLocalDate(state.startDate);
+      const elapsedDays = Math.max(0, daysBetween(start, today) + 1);
+      const expectedDaysToday = Math.min(TOTAL_DAYS, elapsedDays);
+      const expectedTodayAmount = expectedDaysToday * DAILY_AMOUNT;
+
+      const saved = Math.max(0, Math.floor(state.totalSaved));
+      const coveredDays = Math.min(TOTAL_DAYS, Math.floor(saved / DAILY_AMOUNT));
+      const remainingGoal = Math.max(0, TOTAL_DAYS * DAILY_AMOUNT - saved);
+      const progressPct = Math.min(100, Math.round((saved / (TOTAL_DAYS * DAILY_AMOUNT)) * 100));
+      const daysLeft = Math.max(0, TOTAL_DAYS - expectedDaysToday);
+      const behindAmount = Math.max(0, expectedTodayAmount - saved);
+
+      document.getElementById("savedAmount").textContent = `${saved} €`;
+      document.getElementById("expectedAmount").textContent = `${expectedTodayAmount} €`;
+      document.getElementById("remainingGoal").textContent = `${remainingGoal} €`;
+      document.getElementById("savedDaysCount").textContent = `${coveredDays} / ${TOTAL_DAYS}`;
+
+      document.getElementById("progressBar").style.width = `${progressPct}%`;
+      document.getElementById("progressPercent").textContent = `${progressPct}% completato`;
+      document.getElementById("daysLeftText").textContent = `${daysLeft} giorni alla fine della sfida`;
+
+      const alertEl = document.getElementById("statusAlert");
+      const statusText = document.getElementById("statusText");
+      const catchUpBtn = document.getElementById("catchUpBtn");
+
+      if (behindAmount > 0) {
+        alertEl.className = "alert behind";
+        statusText.textContent = `Sei indietro di ${behindAmount} € rispetto al ritmo di 1 € al giorno.`;
+        catchUpBtn.style.display = "inline-block";
+        catchUpBtn.textContent = `+ Recupera arretrati (+${behindAmount} €)`;
+        catchUpBtn.onclick = () => {
+          state.totalSaved += behindAmount;
+          saveState();
+          render();
+        };
+      } else {
+        alertEl.className = "alert ok";
+        const ahead = saved - expectedTodayAmount;
+        statusText.textContent = ahead > 0
+          ? `Sei in pari e hai già ${ahead} € di vantaggio!`
+          : "Sei perfettamente in pari con il programma!";
+        catchUpBtn.style.display = "none";
+      }
+
+      document.getElementById("startDateInput").value = state.startDate;
+      document.getElementById("manualAmountInput").value = saved;
+
+      const grid = document.getElementById("daysGrid");
+      grid.innerHTML = "";
+      for (let i = 1; i <= TOTAL_DAYS; i++) {
+        const cell = document.createElement("div");
+        cell.className = "day-cell";
+        cell.textContent = i;
+
+        const isSaved = i <= coveredDays;
+        const isOverdue = !isSaved && i <= expectedDaysToday;
+        const isToday = i === expectedDaysToday && expectedDaysToday > 0;
+
+        if (isSaved) cell.classList.add("saved");
+        else if (isOverdue) cell.classList.add("overdue");
+        if (isToday) cell.classList.add("today");
+
+        cell.title = `Giorno ${i} (${i} €)`;
+        cell.onclick = () => {
+          if (i <= coveredDays) {
+            state.totalSaved = Math.max(0, (i - 1) * DAILY_AMOUNT);
+          } else {
+            state.totalSaved = Math.max(state.totalSaved, i * DAILY_AMOUNT);
+          }
+          saveState();
+          render();
+        };
+
+        grid.appendChild(cell);
+      }
+    }
+
+    document.getElementById("addOneBtn").addEventListener("click", () => {
+      state.totalSaved += DAILY_AMOUNT;
+      saveState();
+      render();
+    });
+
+    document.getElementById("addCustomBtn").addEventListener("click", () => {
+      const input = prompt("Quanti euro vuoi aggiungere oggi?", "5");
+      if (input === null) return;
+      const val = parseInt(input.replace(",", "."), 10);
+      if (!Number.isNaN(val) && val > 0) {
+        state.totalSaved += val;
+        saveState();
+        render();
+      }
+    });
+
+    document.getElementById("startDateInput").addEventListener("change", (e) => {
+      if (e.target.value) {
+        state.startDate = e.target.value;
+        saveState();
+        render();
+      }
+    });
+
+    document.getElementById("manualAmountInput").addEventListener("change", (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (!Number.isNaN(val) && val >= 0) {
+        state.totalSaved = val;
+        saveState();
+        render();
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Vuoi davvero azzerare i versamenti salvati?")) {
+        state = {
+          startDate: getDefaultStartDate(),
+          totalSaved: 0
+        };
+        saveState();
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
